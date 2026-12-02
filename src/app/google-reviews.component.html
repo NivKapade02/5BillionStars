@@ -1,7 +1,8 @@
 <section id="google-reviews" class="guest-reviews" aria-labelledby="google-reviews-heading">
   <div class="reviews-shell">
     <header class="reviews-header">
-      <div><h2 id="google-reviews-heading">Customer testimonials on Google</h2>
+      <div><p class="testimonials-eyebrow">Guest experiences · Google reviews</p><h2 id="google-reviews-heading">Testimonials</h2>
+        <p class="testimonials-intro">Lake views, homemade meals and moments together. Read what our guests have shared.</p>
         @if (rating !== null) { <p class="rating-summary"><span class="summary-stars" aria-hidden="true"><span class="empty-stars">★★★★★</span><span class="filled-stars" [style.width.%]="rating * 20">★★★★★</span></span><span>{{ rating }} rating of {{ totalReviews }} reviews · checked {{ verifiedAt }}</span></p> }
       </div>
       <a class="review-button" [href]="mapsUrl" target="_blank" rel="noopener noreferrer">Read all Google reviews</a>
@@ -18,7 +19,7 @@
           <article class="review-card">
             <div class="review-author"><span class="avatar" aria-hidden="true">{{ review.author.charAt(0).toUpperCase() }}</span><div class="author-details"><h3>{{ review.author }}</h3><p>{{ review.dateLabel || 'Google review' }}</p></div><span class="google-mark" aria-label="Google review">G</span></div>
             <p class="review-stars" [attr.aria-label]="review.rating + ' out of 5 stars'"><span aria-hidden="true">{{ stars(review.rating) }}</span></p>
-            <div class="review-body"><p class="review-text">{{ excerpt(review) }}</p>
+            <div class="review-body"><blockquote class="review-text">{{ excerpt(review) }}</blockquote>
             @if (review.text.length > 220) { <button type="button" class="read-more" [attr.aria-expanded]="expanded.has(review)" (click)="toggle(review)">{{ expanded.has(review) ? 'See less' : 'See more' }}</button> }
             </div><a class="review-source" [href]="mapsUrl" target="_blank" rel="noopener noreferrer">Read on Google <span aria-hidden="true">↗</span></a>
           </article>

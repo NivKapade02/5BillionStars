@@ -1,3 +1,5 @@
+import { inject as contentInject } from '@angular/core';
+import { SiteContentService } from './site-content.service';
 import { VisitorTrackingService } from './visitor-tracking.service';
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -18,6 +20,8 @@ import { CampsiteEntertainmentComponent } from './campsite-entertainment.compone
 import { CurrencyPipe } from '@angular/common';
 import { STAY_PRICING, BOOKING_TERMS } from './stay-pricing';
 
+declare const fbq: any;
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -26,6 +30,7 @@ import { STAY_PRICING, BOOKING_TERMS } from './stay-pricing';
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
+  readonly content = contentInject(SiteContentService);
   constructor(private readonly tracking: VisitorTrackingService) {}
   readonly pricing = STAY_PRICING;
   readonly terms = BOOKING_TERMS;
@@ -34,8 +39,15 @@ export class HomeComponent {
   selectedStay = '';
   @ViewChild('bookingDialog', { static: true }) bookingDialog!: ElementRef<HTMLDialogElement>;
   @ViewChild('bookingForm') bookingForm?: BookingComponent;
+  
 
   openBooking(stay?: string) {
+      if (typeof fbq === 'function') {
+    fbq('trackCustom', 'WhatsAppClick', {
+      content_name: 'Camping Booking',
+      contact_method: 'WhatsApp'
+    });
+  }
     if (this.bookingForm?.submitting) return;
     const currentStay=this.bookingForm?.stayPreference || this.selectedStay;
     if (stay && stay !== currentStay) {

@@ -7,3 +7,4 @@
 @media(max-width:600px){.entertainment-section{padding:48px 16px;scroll-margin-top:100px}.camp-screen{min-height:300px}.experience-options{gap:8px}.experience-options button{flex:1;flex-direction:column;padding:10px 8px;font-size:12px}.entertainment-heading{margin-bottom:28px}}
 .camp-screen{padding:0;min-height:0;aspect-ratio:16/9;overflow:hidden;background:#080d18}
 .projector-image{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.entertainment-playback{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:-12px 0 20px;padding:8px 12px;border:1px solid #ffffff30;border-radius:8px;background:transparent;color:#e6c98d;font:inherit;font-size:13px;cursor:pointer}.entertainment-playback:hover{background:#ffffff0d}

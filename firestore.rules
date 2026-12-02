@@ -98,13 +98,48 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       allow update, delete: if false;
     }
+    function contentSection(id) {
+      return id in ['banner', 'about', 'stays', 'gallery', 'restaurant', 'schedule', 'games', 'entertainment', 'nearby', 'faqs', 'events', 'contact'];
+    }
+    function contentRecord() {
+      let d = request.resource.data;
+      return d.content is map && d.content.size() > 0 && d.content.size() <= 150
+        && d.revision is int && d.revision > 0
+        && d.updatedAt == request.time && d.actor == request.auth.uid;
+    }
+    match /siteContentDrafts/{section} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && contentSection(section) && contentRecord()
+        && request.resource.data.keys().hasOnly(['content', 'revision', 'updatedAt', 'actor'])
+        && request.resource.data.revision == 1;
+      allow update: if isAdmin() && contentSection(section) && contentRecord()
+        && request.resource.data.keys().hasOnly(['content', 'revision', 'updatedAt', 'actor'])
+        && request.resource.data.revision == resource.data.revision + 1;
+      allow delete: if false;
+    }
+    function publishedContent(section) {
+      let d = request.resource.data;
+      let audit = getAfter(/databases/$(database)/documents/adminActivity/$(d.activityId)).data;
+      return contentRecord() && d.keys().hasOnly(['content', 'revision', 'updatedAt', 'actor', 'activityId'])
+        && d.activityId is string && audit.action == 'content_published'
+        && audit.reference == section && audit.actor == request.auth.uid && audit.createdAt == request.time
+        && getAfter(/databases/$(database)/documents/siteContentDrafts/$(section)).data.content == d.content;
+    }
+    match /siteContent/{section} {
+      allow read: if true;
+      allow create: if isAdmin() && contentSection(section) && publishedContent(section) && request.resource.data.revision == 1;
+      allow update: if isAdmin() && contentSection(section) && publishedContent(section)
+        && request.resource.data.revision == resource.data.revision + 1;
+      allow delete: if false;
+    }
     match /adminActivity/{id} {
       allow read: if isAdmin();
       allow create: if isAdmin()
         && request.resource.data.keys().hasAll(['action', 'reference', 'actor', 'createdAt'])
         && request.resource.data.keys().hasOnly(['action', 'reference', 'actor', 'createdAt'])
-        && request.resource.data.action in ['booking_edited', 'booking_deleted', 'decision_confirmed', 'decision_declined', 'lead_updated', 'payment_recorded']
-        && request.resource.data.reference is string && request.resource.data.reference.matches('^[a-f0-9-]{36}$')
+        && ((request.resource.data.action in ['booking_edited', 'booking_deleted', 'decision_confirmed', 'decision_declined', 'lead_updated', 'payment_recorded']
+          && request.resource.data.reference is string && request.resource.data.reference.matches('^[a-f0-9-]{36}$'))
+          || (request.resource.data.action in ['content_published', 'content_draft_saved'] && contentSection(request.resource.data.reference)))
         && request.resource.data.actor == request.auth.uid && request.resource.data.createdAt == request.time;
       allow update, delete: if false;
     }

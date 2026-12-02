@@ -1,5 +1,9 @@
 # Firebase Spark deployment
 
+For ImageKit image references and draft/publish content editing, see
+[Website content management](admin-content.md). Deploy its Firestore rules with
+the app before using `/admin/content`.
+
 The Angular application uses Firebase Authentication and Cloud Firestore directly.
 No Node server, SQLite database, Cloud Run or billing upgrade is required for this flow.
 The optional server/ API is a separate legacy implementation and is not used by the website.

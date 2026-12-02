@@ -7,6 +7,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist/5-billion-stars/browser');
 const home = await fs.readFile(path.join(output, 'index.html'), 'utf8');
 const policies = await fs.readFile(path.join(output, 'policies/index.html'), 'utf8');
+const events = await fs.readFile(path.join(output, 'events/index.html'), 'utf8');
 const shell = await fs.readFile(path.join(output, 'index.csr.html'), 'utf8');
 for (const [html, canonical] of [[home, 'https://5billionstars.com/'], [policies, 'https://5billionstars.com/policies']]) {
   assert.ok(html.includes(`rel="canonical" href="${canonical}"`), 'Correct public canonical');
@@ -44,4 +45,12 @@ assert.ok(!policies.includes('id="campsite-faq-schema"'), 'No homepage FAQs on p
 assert.ok(!policies.includes('id="campsite-schema"'), 'No unrelated business markup on policy page');
 assert.ok(!shell.includes('id="section_1"'), 'Client routes receive an empty hydration shell');
 for (const file of ['robots.txt', 'sitemap.xml', 'video/Website Carsuole.mp4']) await fs.access(path.join(output, file));
+assert.ok(events.includes('rel="canonical" href="https://5billionstars.com/events"'), 'Events canonical');
+assert.equal((events.match(/<h1[\s>]/g) || []).length, 1, 'One events page heading');
+assert.match(events, /Christmas at camp/, 'Prerendered Christmas occasion');
+assert.match(events, /31 December 2026/, 'Prerendered New Year date');
+assert.match(events, /25 December 2026/, 'Prerendered Christmas date');
+assert.match(events, /event-specific quote/, 'Event prices require confirmation');
+assert.match(events, /https:\/\/wa.me\/918624908808\?text=/, 'Actionable event enquiries');
+assert.ok(!events.includes('id="campsite-faq-schema"'), 'No unrelated homepage FAQ markup on events');
 console.log('SEO checks passed: pre-rendered public content, metadata, JSON-LD, hydration shell and crawl files.');

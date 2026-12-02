@@ -8,6 +8,7 @@ const serverConfig: ApplicationConfig = {
     provideServerRendering(),
     provideServerRouting([
       { path: '', renderMode: RenderMode.Prerender },
+      { path: 'events', renderMode: RenderMode.Prerender },
       { path: 'policies', renderMode: RenderMode.Prerender },
       { path: '**', renderMode: RenderMode.Client }
     ])

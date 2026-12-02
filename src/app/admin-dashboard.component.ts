@@ -253,7 +253,7 @@ Share your payment screenshot and reference here. Booking is confirmed after our
     ].sort((a, b) => b.time.localeCompare(a.time)).slice(0, 6);
   }
   actionLabel(action: string): string {
-    return ({ page_view: 'Page viewed', booking_open: 'Booking form opened', booking_submitted: 'Booking form submitted', whatsapp_click: 'WhatsApp link clicked', phone_click: 'Phone link clicked', heartbeat: 'Visible session activity', booking_edited: 'Booking edited', booking_deleted: 'Booking deleted', decision_confirmed: 'Availability approved', decision_declined: 'Availability declined', lead_updated: 'Lead follow-up saved', payment_recorded: 'Payment record updated' } as Record<string, string>)[action] || action;
+    return ({ content_published: 'Website section published', content_draft_saved: 'Content draft saved', page_view: 'Page viewed', booking_open: 'Booking form opened', booking_submitted: 'Booking form submitted', whatsapp_click: 'WhatsApp link clicked', phone_click: 'Phone link clicked', heartbeat: 'Visible session activity', booking_edited: 'Booking edited', booking_deleted: 'Booking deleted', decision_confirmed: 'Availability approved', decision_declined: 'Availability declined', lead_updated: 'Lead follow-up saved', payment_recorded: 'Payment record updated' } as Record<string, string>)[action] || action;
   }
   async resetPassword(): Promise<void> {
     if (this.resettingPassword) return;

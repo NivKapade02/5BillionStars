@@ -1,3 +1,6 @@
+import { inject as contentInject } from '@angular/core';
+import { SiteContentService } from './site-content.service';
+import { DEFAULT_BANNER_SLIDES } from './site-content.defaults';
 import { Component, NgZone, OnDestroy, OnInit, inject } from '@angular/core';
 
 @Component({
@@ -8,15 +11,11 @@ import { Component, NgZone, OnDestroy, OnInit, inject } from '@angular/core';
   host: { '[class.is-paused]': '!playing' }
 })
 export class HeroBannerComponent implements OnInit, OnDestroy {
-  readonly slides = [
-    { src: '/images/banner/gazebo.webp', label: 'Lake-view gazebo' },
-    { src: '/images/banner/sunset.webp', label: 'Sunset over Pawana Lake' },
-    { src: '/images/banner/garden.webp', label: 'lakeview tents and gardens' },
-    { src: '/images/banner/lakeview-tent.webp', label: 'lakeview tent at dusk' },
-    { src: '/images/banner/cottages-at-night.webp', label: 'Illuminated cottages at night' },
-    { src: '/images/stargazing-telescope.webp', label: 'Your night under 5 billion stars' }
-  ];
-  activeIndex = 0;
+  readonly content = contentInject(SiteContentService);
+  get slides(): typeof DEFAULT_BANNER_SLIDES { return this.content.value('banner', 'slides', DEFAULT_BANNER_SLIDES); }
+  private contentIndex = 0;
+  get activeIndex() { return this.slides.length ? this.contentIndex % this.slides.length : 0; }
+  set activeIndex(index: number) { this.contentIndex = Number.isFinite(index) ? Math.max(0, index) : 0; }
   previousIndex: number | null = null;
   playing = true;
   private readonly zone = inject(NgZone);
@@ -39,6 +38,7 @@ export class HeroBannerComponent implements OnInit, OnDestroy {
   }
 
   advance() {
+    if (!this.slides.length) return;
     this.previousIndex = this.activeIndex;
     this.activeIndex = (this.activeIndex + 1) % this.slides.length;
   }

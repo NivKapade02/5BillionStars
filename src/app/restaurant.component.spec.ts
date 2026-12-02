@@ -1,5 +1,5 @@
 import { ElementRef } from '@angular/core';
-import { fakeAsync, tick } from '@angular/core/testing';
+import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { RestaurantComponent } from './restaurant.component';
 
 describe('Restaurant menu carousel', () => {
@@ -8,7 +8,7 @@ describe('Restaurant menu carousel', () => {
   let scrollTo: jasmine.Spy;
 
   beforeEach(() => {
-    component = new RestaurantComponent();
+    component = TestBed.runInInjectionContext(() => new RestaurantComponent());
     viewport = document.createElement('div');
     viewport.style.columnGap = '24px';
     const card = document.createElement('article');

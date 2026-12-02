@@ -6,6 +6,11 @@ import { CAMPSITE_SEARCH_FAQS } from './campsite-search-faqs';
 
 const origin = 'https://5billionstars.com';
 const pages = {
+  events: {
+    title: 'Christmas & 31 December Pawna Camping | 5 Billion Stars',
+    description: 'Plan Christmas or New Year’s Eve 2026 with Pawana Lake views at 5 Billion Stars. Enquire about tent and cottage stays, event programmes, meals and prices.',
+    path: '/events', robots: 'index, follow, max-image-preview:large'
+  },
   home: {
     title: 'Pawna (Pawana) Lake Camping & Cottages | 5 Billion Stars',
     description: 'Pawna Lake camping at a campsite overlooking Pawana Lake, the Sahyadri hills and sunset fort views. Tents, A-frame cottages and meals included.',

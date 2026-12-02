@@ -3,7 +3,7 @@
       <div class="container">
           <a class="navbar-brand d-flex align-items-center" routerLink="/">
               
-              <img class="site-logo" src="/images/5bs-logo-header.png" alt="5 Billion Stars Camping &amp; Agro Tourism" width="720" height="240" fetchpriority="high">
+              <img class="site-logo" [src]="content.value('about', 'image14', '')" [alt]="content.value('about', 'image14Alt', '')" width="720" height="240" fetchpriority="high">
           </a>
 
           <button class="navbar-toggler" type="button" (click)="menuOpen = !menuOpen" aria-controls="navbarNav" [attr.aria-expanded]="menuOpen" aria-label="Toggle navigation">
@@ -13,6 +13,7 @@
           <div class="collapse navbar-collapse" [class.show]="menuOpen" id="navbarNav">
               <ul class="navbar-nav ms-lg-auto">
                   <li class="nav-item"><a appSectionLink class="nav-link" (click)="menuOpen = false" href="#section_1">Home</a></li>
+                  <li class="nav-item"><a class="nav-link" routerLink="/events" (click)="menuOpen = false">Events</a></li>
                   <li class="nav-item"><a appSectionLink class="nav-link" (click)="menuOpen = false" href="#stays">Stays</a></li>
                   <li class="nav-item"><a appSectionLink class="nav-link" (click)="menuOpen = false" href="#section_2">About</a></li>
                   <li class="nav-item"><a appSectionLink class="nav-link" (click)="menuOpen = false" href="#section_3">Gallery</a></li>
@@ -39,16 +40,16 @@
           <div class="row align-items-center">
 
               <div class="col-lg-6 col-12 mx-auto">
-                  <p class="hero-location">Pawana Lake Skyviews · Near Tikona Fort</p>
-                  <h1><span class="hero-destination">Pawana Lake View Camping</span>5 Billion Stars</h1>
+                  <p class="hero-location">{{ content.value('about', 'text1', '') }}</p>
+                  <h1><span class="hero-destination">{{ content.value('about', 'copy1', '') }}</span>{{ content.value('about', 'copy2', '') }}</h1>
 
-                  <p class="hero-promise">Overlooking Pawana Lake and the Sahyadri hills,<br>with sunset and fort views.</p>
-                  <div class="hero-rates"><span>Tent <strong>{{ pricing.tent.offer | currency:'INR':'symbol':'1.0-0' }}/-</strong></span><span>Cottage <strong>{{ pricing.cottage.offer | currency:'INR':'symbol':'1.0-0' }}/-</strong></span></div>
+                  <p class="hero-promise">{{ content.value('about', 'copy3', '') }}<br>{{ content.value('about', 'copy4', '') }}</p>
+                  <div class="hero-rates"><span>{{ content.value('about', 'copy5', '') }}<strong>{{ pricing.tent.offer | currency:'INR':'symbol':'1.0-0' }}/-</strong></span><span>{{ content.value('about', 'copy6', '') }}<strong>{{ pricing.cottage.offer | currency:'INR':'symbol':'1.0-0' }}/-</strong></span></div>
                   <p class="hero-price-note">Per adult per night. Meals &amp; taxes included. Plus &#8377;{{ terms.networkHandlingRate }} handling per adult per night.</p>
 
-                  <button type="button" class="btn custom-btn me-2 mb-2" (click)="openBooking()"><strong>Check Availability</strong></button>
+                  <button type="button" class="btn custom-btn me-2 mb-2" (click)="openBooking()"><strong>{{ content.value('about', 'copy7', '') }}</strong></button>
                   <a appSectionLink class="hero-review-link" href="#google-reviews">Read guest reviews <span aria-hidden="true">↗</span></a>
-                  <p class="hero-reassurance">Confirm dates &amp; your group price with our team before paying.</p>
+                  <p class="hero-reassurance">{{ content.value('about', 'text2', '') }}</p>
               </div>
 
           </div>
@@ -58,9 +59,9 @@
   </section>
 
   <ul class="stay-facts" aria-label="At a glance">
-    <li><i class="bi-cup-hot" aria-hidden="true"></i><span><strong>Homemade meals</strong>Tea, Snacks, BBQ, Dinner &amp; Breakfast</span></li>
-    <li><i class="bi-car-front" aria-hidden="true"></i><span><strong>Plan an easy arrival</strong>Parking &amp; Hot Water available</span></li>
-    <li><i class="bi-clock" aria-hidden="true"></i><span><strong>Stay overnight</strong>Check-in 4:00 PM · Check-out 11:00 AM</span></li>
+    <li><i class="bi-cup-hot" aria-hidden="true"></i><span><strong>{{ content.value('about', 'copy8', '') }}</strong>{{ content.value('about', 'copy9', '') }}</span></li>
+    <li><i class="bi-car-front" aria-hidden="true"></i><span><strong>{{ content.value('about', 'copy10', '') }}</strong>{{ content.value('about', 'copy11', '') }}</span></li>
+    <li><i class="bi-clock" aria-hidden="true"></i><span><strong>{{ content.value('about', 'copy12', '') }}</strong>{{ content.value('about', 'copy13', '') }}</span></li>
   </ul>
   <app-stay-options (bookStay)="openBooking($event)" />
 
@@ -74,15 +75,15 @@
               </div>
 
               <div class="col-lg-5 col-12 mt-4 mt-lg-0 mx-auto">
-                  <em class="text-white">About Us</em>
+                  <em class="text-white">{{ content.value('about', 'text3', '') }}</em>
 
-                  <h2 class="text-white mb-3">5 Billion Stars</h2>
+                  <h2 class="text-white mb-3">{{ content.value('about', 'text4', '') }}</h2>
 
-                  <p class="text-white">5 Billion Stars Camping &amp; Agro Tourism is a campsite overlooking Pawana Lake, also known as Pawna Lake, with Sahyadri mountain, sunset and fort views. Enjoy lake-view tent and A-frame cottage stays near Tikona Fort in Pune district, Maharashtra. Plan a camping getaway from Pune, Mumbai or Lonavala.</p>
-                  <p class="text-white">Browse real campsite photographs, see the overnight schedule, and choose a stay for your group. Tent accommodation is for 2–3 people; cottage accommodation is for 4–5 people. Prices are per person.</p>
-                  <p class="text-white">Toilets are located beside the cottages, not attached inside. Hot water, fans in the cottages and ample parking are available. The approach is a 100-metre cement road from Paud–Lonavala Road.</p>
-                  <p class="text-white">All meals and taxes are included in your stay price. Confirm your dates and group total with our team, pay a 40% advance, and receive your booking confirmation.</p>
-                  <a href="tel:+918624908808" class="campsite-call"><i class="bi-telephone-fill" aria-hidden="true"></i><span>Call the campsite <strong>+91 8624908808</strong></span></a>
+                  <p class="text-white">{{ content.value('about', 'text5', '') }}</p>
+                  <p class="text-white">{{ content.value('about', 'text6', '') }}</p>
+                  <p class="text-white">{{ content.value('about', 'text7', '') }}</p>
+                  <p class="text-white">{{ content.value('about', 'text8', '') }}</p>
+                  <a href="tel:+918624908808" class="campsite-call"><i class="bi-telephone-fill" aria-hidden="true"></i><span>{{ content.value('about', 'copy14', '') }}<strong>+91 8624908808</strong></span></a>
               </div>
 
           </div>
@@ -104,8 +105,8 @@
           <div class="row">
 
               <div class="col-lg-12 col-12">
-                  <em class="text-white">Find us by Pawana Lake</em>
-                  <h2 class="text-white mb-4 pb-lg-2">Visit the Campsite</h2>
+                  <em class="text-white">{{ content.value('about', 'text9', '') }}</em>
+                  <h2 class="text-white mb-4 pb-lg-2">{{ content.value('about', 'text10', '') }}</h2>
               </div>
 
               <div class="col-12 campsite-map-row">
@@ -114,8 +115,8 @@
                 </div>
 
               <div class="visit-booking col-12">
-                <h3>Ready for a night by Pawana Lake?</h3>
-                <p>Share your dates and group size. Our team will confirm availability and your full quote before you pay.</p>
+                <h3>{{ content.value('about', 'text11', '') }}</h3>
+                <p>{{ content.value('about', 'text12', '') }}</p>
                 <button type="button" class="conversion-cta" (click)="openBooking()">Check dates &amp; group price</button>
               </div>
 
@@ -145,7 +146,7 @@
   @if (bookingOpened) {
     @defer (when bookingOpened) {
       <app-booking #bookingForm [embedded]="true" [stayPreference]="selectedStay" />
-    } @placeholder { <p role="status">Loading booking form…</p> }
+    } @placeholder { <p role="status">{{ content.value('about', 'text13', '') }}</p> }
   }
 </dialog>
 

@@ -157,3 +157,42 @@ test('a rejected audit write rolls back the booking change in the same batch', a
   const saved = await getDoc(doc(db, 'bookingRequests', id));
   if (saved.data().leadStatus) throw new Error('Rejected batch changed the booking');
 });
+
+test('content drafts are private and only the designated admin can edit them', async () => {
+  const guest = env.unauthenticatedContext().firestore();
+  const other = env.authenticatedContext('other-user').firestore();
+  const admin = env.authenticatedContext(adminUid).firestore();
+  const data = { content: { heading: 'Draft banner' }, revision: 1, actor: adminUid, updatedAt: serverTimestamp() };
+  const draft = doc(admin, 'siteContentDrafts', 'banner');
+  await assertFails(setDoc(doc(guest, 'siteContentDrafts', 'banner'), data));
+  await assertFails(setDoc(doc(other, 'siteContentDrafts', 'banner'), data));
+  await assertSucceeds(setDoc(draft, data));
+  await assertFails(getDoc(doc(guest, 'siteContentDrafts', 'banner')));
+  await assertFails(getDoc(doc(other, 'siteContentDrafts', 'banner')));
+  await assertSucceeds(getDoc(draft));
+  await assertFails(setDoc(draft, data));
+  await assertSucceeds(setDoc(draft, { ...data, revision: 2 }));
+  await assertFails(setDoc(doc(admin, 'siteContentDrafts', 'unknown'), data));
+});
+
+test('publishing requires an atomic matching draft and audit and is publicly readable', async () => {
+  const admin = env.authenticatedContext(adminUid).firestore();
+  const guest = env.unauthenticatedContext().firestore();
+  const other = env.authenticatedContext('other-user').firestore();
+  const content = { slides: [{ src: 'https://ik.imagekit.io/5billionstars/test.jpg', label: 'Lake view' }] };
+  const record = { content, revision: 1, actor: adminUid, updatedAt: serverTimestamp() };
+  const publicRef = doc(admin, 'siteContent', 'banner');
+  await assertFails(setDoc(publicRef, { ...record, activityId: 'missing' }));
+  const batch = writeBatch(admin);
+  batch.set(doc(admin, 'siteContentDrafts', 'banner'), record);
+  batch.set(publicRef, { ...record, activityId: 'publish-banner' });
+  batch.set(doc(admin, 'adminActivity', 'publish-banner'), { action: 'content_published', reference: 'banner', actor: adminUid, createdAt: serverTimestamp() });
+  await assertSucceeds(batch.commit());
+  const snapshot = await assertSucceeds(getDoc(doc(guest, 'siteContent', 'banner')));
+  if (snapshot.data().content.slides[0].label !== 'Lake view') throw new Error('Published content was not persisted');
+  await assertSucceeds(getDocs(collection(guest, 'siteContent')));
+  await assertFails(getDoc(doc(guest, 'siteContentDrafts', 'banner')));
+  await assertFails(setDoc(doc(other, 'siteContent', 'banner'), { ...record, activityId: 'publish-banner' }));
+  await assertFails(deleteDoc(doc(guest, 'siteContent', 'banner')));
+  await assertFails(setDoc(publicRef, { ...record, activityId: 'publish-banner' }));
+});

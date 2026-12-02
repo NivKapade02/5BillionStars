@@ -2,6 +2,8 @@
   <aside class="sidebar">
     <div class="brand-wrap"><div class="brand-mark">5B</div><div><div class="eyebrow">Camp management</div><div class="brand-name">5 Billion Stars</div></div></div>
     <nav class="nav-menu" aria-label="Admin navigation">
+      <a class="nav-item" href="/admin/content">Website Content</a>
+      <a class="nav-item" href="/admin/media">Images &amp; Videos</a>
       <button *ngFor="let view of views" class="nav-item" [class.active]="selectedView === view[0]" [attr.aria-current]="selectedView === view[0] ? 'page' : null" (click)="selectedView = view[0]">{{ view[1] }}</button>
     </nav>
     <div class="sidebar-footer"><button class="logout-btn" (click)="toggleTheme()">{{ theme === 'dark' ? 'Light Mode' : 'Dark Mode' }}</button></div>

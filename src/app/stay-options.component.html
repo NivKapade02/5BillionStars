@@ -1,35 +1,35 @@
 <section id="stays" class="stay-section" aria-labelledby="stays-heading">
   <div class="stay-heading">
-    <p>REST UNDER THE STARS</p>
-    <h2 id="stays-heading">Tents &amp; Cottages with Pawana Lake Views</h2>
+    <p>{{ content.value('stays', 'text1', '') }}</p>
+    <h2 id="stays-heading">{{ content.value('stays', 'text2', '') }}</h2>
   </div>
   <div class="stay-grid">
-    @for (stay of stays; track stay.name) {
+    @for (stay of stays; track $index) {
       <article class="stay-card">
         <img class="stay-cover" [src]="stay.image" [alt]="stay.alt" width="1200" height="800" loading="lazy" decoding="async">
         <div class="stay-details">
           <div class="stay-previews">
-            @for (detail of stay.details; track detail.image) {
+            @for (detail of stay.details; track $index) {
               <img [src]="detail.image" [alt]="detail.alt" width="90" height="90" loading="lazy" decoding="async">
             }
           </div>
-          <p class="stay-eyebrow">Rest under the stars</p>
+          <p class="stay-eyebrow">{{ content.value('stays', 'text3', '') }}</p>
           <h3>{{ stay.heading }}</h3>
           <p class="stay-capacity"><i class="bi-people" aria-hidden="true"></i> {{ stay.capacity }}</p>
           @if (stay.bathroomNote) { <p class="price-note">{{ stay.bathroomNote }}</p> }
-          <div class="stay-price"><span class="regular-price"><span class="visually-hidden">Regular price </span><s>{{ stay.price.regular | currency:'INR':'symbol':'1.0-0' }}</s></span> <strong>{{ stay.price.offer | currency:'INR':'symbol':'1.0-0' }}/-</strong><span class="price-unit">per adult per night</span><span class="price-saving">Save &#8377;{{ stay.price.regular - stay.price.offer }}</span></div>
+          <div class="stay-price"><span class="regular-price"><span class="visually-hidden">{{ content.value('stays', 'copy1', '') }}</span><s>{{ stay.price.regular | currency:'INR':'symbol':'1.0-0' }}</s></span> <strong>{{ stay.price.offer | currency:'INR':'symbol':'1.0-0' }}/-</strong><span class="price-unit">{{ content.value('stays', 'copy2', '') }}</span><span class="price-saving">Save &#8377;{{ stay.price.regular - stay.price.offer }}</span></div>
           <p class="stay-tagline">{{ stay.tagline }}</p>
           <p class="stay-description">{{ stay.description }}</p>
           <details class="stay-inclusions">
-          <summary class="included-heading"><span>Included with your stay<span class="visually-hidden"> in {{ stay.name }}</span></span><i class="bi-chevron-down" aria-hidden="true"></i></summary>
+          <summary class="included-heading"><span>{{ content.value('stays', 'copy3', '') }}<span class="visually-hidden"> in {{ stay.name }}</span></span><i class="bi-chevron-down" aria-hidden="true"></i></summary>
           <ul class="stay-amenities">
-            @for (amenity of stay.amenities; track amenity; let index = $index) {
-              <li><span class="amenity-name">{{ amenity }}</span><span class="included-badge">Included</span><span class="amenity-icon" aria-hidden="true"><i [class]="'bi ' + amenityIcons[index]"></i></span></li>
+            @for (amenity of stay.amenities; track $index; let index = $index) {
+              <li><span class="amenity-name">{{ amenity }}</span><span class="included-badge">{{ content.value('stays', 'copy4', '') }}</span><span class="amenity-icon" aria-hidden="true"><i [class]="'bi ' + amenityIcons[index]"></i></span></li>
             }
           </ul>
           </details>
           <p class="price-note">All meals &amp; taxes included. Plus &#8377;{{ terms.networkHandlingRate }} handling per adult per night. Under 5: free. Ages 5–10: &#8377;{{ terms.childRate }} per child per night. Pay {{ terms.advancePercent }}% only after our team confirms availability and your final quote.</p>
-          <button type="button" class="stay-book" (click)="bookStay.emit(stay.preference)" [attr.aria-label]="'Check availability for ' + stay.name">Check availability <span aria-hidden="true">&nearr;</span></button>
+          <button type="button" class="stay-book" (click)="bookStay.emit(stay.preference)" [attr.aria-label]="'Check availability for ' + stay.name">Check availability <span aria-hidden="true">{{ content.value('stays', 'copy5', '') }}</span></button>
         </div>
       </article>
     }

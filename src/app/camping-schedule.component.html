@@ -1,16 +1,16 @@
 <section id="section_4" class="camping-schedule" aria-labelledby="schedule-heading">
   <div class="schedule-shell">
     <header class="schedule-heading">
-      <p class="schedule-eyebrow">A little adventure. A lot of memories.</p>
-      <h2 id="schedule-heading">Your Camping <span>Journey</span></h2>
-      <p class="schedule-intro">Follow the moments, from lakeview sunsets to slow mornings.</p>
-      <div class="stay-summary"><span><i class="bi-box-arrow-in-right" aria-hidden="true"></i> Check-in <strong>4:00 PM</strong></span><span class="summary-night"><i class="bi-moon-stars" aria-hidden="true"></i> One night by the lake</span><span><i class="bi-box-arrow-right" aria-hidden="true"></i> Check-out <strong>11:00 AM</strong></span></div>
+      <p class="schedule-eyebrow">{{ content.value('schedule', 'text1', '') }}</p>
+      <h2 id="schedule-heading">{{ content.value('schedule', 'copy1', '') }}<span>{{ content.value('schedule', 'copy2', '') }}</span></h2>
+      <p class="schedule-intro">{{ content.value('schedule', 'text2', '') }}</p>
+      <div class="stay-summary"><span><i class="bi-box-arrow-in-right" aria-hidden="true"></i>{{ content.value('schedule', 'copy3', '') }}<strong>{{ content.value('schedule', 'copy4', '') }}</strong></span><span class="summary-night"><i class="bi-moon-stars" aria-hidden="true"></i>{{ content.value('schedule', 'copy5', '') }}</span><span><i class="bi-box-arrow-right" aria-hidden="true"></i>{{ content.value('schedule', 'copy6', '') }}<strong>{{ content.value('schedule', 'copy7', '') }}</strong></span></div>
     </header>
-    @for (day of days; track day.label) {
+    @for (day of days; track $index) {
       <section class="schedule-day" [attr.aria-label]="day.label + ': ' + day.subtitle">
         <div class="day-heading"><span class="day-icon"><i [class]="day.icon" aria-hidden="true"></i></span><div><h3>{{ day.label }}</h3><p>{{ day.subtitle }}</p></div></div>
-        <ol class="schedule-timeline" [attr.start]="day.events[0].step === '01' ? 1 : 5">
-          @for (event of day.events; track event.step) {
+        <ol class="schedule-timeline" [attr.start]="day.events.length && day.events[0].step === '01' ? 1 : 5">
+          @for (event of day.events; track $index) {
             <li class="schedule-step">
               <div class="event-photo"><img [src]="event.image" [alt]="event.alt" width="600" height="420" loading="lazy"><span class="photo-caption"><i [class]="event.icon" aria-hidden="true"></i>{{ day.label }} &middot; {{ event.time }}</span></div>
               <span class="step-marker" aria-hidden="true"><span>{{ event.time.split(' ')[0] }}</span><span class="marker-period">{{ event.time.split(' ')[1] }}</span></span>
@@ -19,10 +19,10 @@
                 <h4>{{ event.title }}</h4>
                 <p>{{ event.description }}</p>
                 @if (event.points) {
-                  <ul class="event-points">@for (point of event.points; track point) { <li><i class="bi-check2" aria-hidden="true"></i>{{ point }}</li> }</ul>
+                  <ul class="event-points">@for (point of event.points; track $index) { <li><i class="bi-check2" aria-hidden="true"></i>{{ point }}</li> }</ul>
                 }
                 @if (event.meals) {
-                  <div class="meal-options">@for (meal of event.meals; track meal.title) { <div><h5><span class="food-dot" [class.nonveg]="!meal.vegetarian" aria-hidden="true"></span>{{ meal.title }}</h5><p>{{ meal.description }}</p></div> }</div>
+                  <div class="meal-options">@for (meal of event.meals; track $index) { <div><h5><span class="food-dot" [class.nonveg]="!meal.vegetarian" aria-hidden="true"></span>{{ meal.title }}</h5><p>{{ meal.description }}</p></div> }</div>
                 }
               </div>
             </li>
