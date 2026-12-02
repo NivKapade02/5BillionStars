@@ -21,7 +21,6 @@ import { CurrencyPipe } from '@angular/common';
 import { STAY_PRICING, BOOKING_TERMS } from './stay-pricing';
 
 declare const fbq: any;
-
 @Component({
   selector: 'app-home',
   standalone: true,
