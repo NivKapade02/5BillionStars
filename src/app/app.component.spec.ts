@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { VisitorTrackingService } from './visitor-tracking.service';
+import { VisitorTrackingService } from './core/services/visitor-tracking.service';
 import { AppComponent } from './app.component';
 
 describe('AppComponent', () => {
@@ -16,10 +16,10 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the '5BillionStars' title`, () => {
+  it(`should have the '5 Billion Stars' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('5BillionStars');
+    expect(app.title).toEqual('5 Billion Stars');
   });
 
   it('should render the router outlet', () => {

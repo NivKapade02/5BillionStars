@@ -1,12 +1,12 @@
-import { AdminAuthService } from './admin-auth.service';
-import { FirebaseBookingService } from './firebase-booking.service';
+import { AdminAuthService } from './core/auth/admin-auth.service';
+import { FirebaseBookingService } from './core/services/firebase-booking.service';
 import { TestBed } from '@angular/core/testing';
 import { NgForm } from '@angular/forms';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from './app.routes';
-import { HomeComponent } from './home.component';
-import { BookingComponent } from './booking.component';
+import { HomeComponent } from './features/home/pages/home/home.component';
+import { BookingComponent } from './features/booking/pages/booking/booking.component';
 
 describe('Camping website and booking dialog', () => {
   beforeEach(() => {
@@ -44,7 +44,7 @@ describe('Camping website and booking dialog', () => {
     await harness.fixture.whenStable();
     harness.detectChanges();
     expect(TestBed.inject(Router).url).toBe('/');
-    const dialog = home.querySelector('dialog')!;
+    const dialog = home.querySelector<HTMLDialogElement>('.booking-dialog')!;
     expect(dialog.open).toBeTrue();
     expect(dialog.querySelector('input[name="phone"]')?.closest('label')?.textContent).toContain('WhatsApp number');
     expect(dialog.querySelector('.booking-banner')).not.toBeNull();

@@ -1,4 +1,4 @@
-import { VisitorTrackingService } from './visitor-tracking.service';
+import { VisitorTrackingService } from './core/services/visitor-tracking.service';
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { MenuItem } from 'primeng/api';

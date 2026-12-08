@@ -1,7 +1,7 @@
 import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, TitleStrategy } from '@angular/router';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
-import { SeoTitleStrategy } from './seo-title.strategy';
+import { SeoTitleStrategy } from './core/seo/seo-title.strategy';
 import { provideHttpClient } from '@angular/common/http';
 import { provideImageKit } from '@imagekit/angular';
 
